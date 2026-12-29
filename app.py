@@ -23,6 +23,25 @@ from src.inference import (best_model_kind, load_metadata, load_model,
 from src.preprocessing import clean_text, validate_article
 
 ROOT = Path(__file__).resolve().parent
+
+def render_table(frame):
+    """Render a DataFrame as a Markdown table.
+
+    st.dataframe/st.table need pyarrow, whose current build conflicts
+    with numpy 1.26 on Streamlit Cloud and crashed every table view
+    live (29 Dec 2026). Markdown tables need no extra dependency.
+    """
+    df = frame if isinstance(frame, pd.DataFrame) else pd.DataFrame(frame)
+    if not isinstance(df.index, pd.RangeIndex):
+        df = df.reset_index().rename(columns={"index": ""})
+    def cell(v):
+        return str(v).replace("|", "/").replace("\n", " ")
+    header = "| " + " | ".join(cell(c) for c in df.columns) + " |"
+    divider = "| " + " | ".join("---" for _ in df.columns) + " |"
+    rows = ["| " + " | ".join(cell(v) for v in row) + " |"
+            for row in df.itertuples(index=False, name=None)]
+    st.markdown("\n".join([header, divider] + rows))
+
 st.set_page_config(page_title="NewsLens AI | TXT-02", layout="wide",
                    initial_sidebar_state="expanded")
 
@@ -197,13 +216,13 @@ def view_classifier():
                                        "class score is measured. This is not "
                                        "attention and not proof of reasoning.")
                             if explanation["supporting"]:
-                                st.table(pd.DataFrame(
+                                render_table(pd.DataFrame(
                                     explanation["supporting"]).rename(columns={
                                         "word": "Word",
                                         "impact": "Score drop when removed"}))
                             if explanation["opposing"]:
                                 st.markdown("#### Words reducing this score")
-                                st.table(pd.DataFrame(
+                                render_table(pd.DataFrame(
                                     explanation["opposing"]).rename(columns={
                                         "word": "Word",
                                         "impact": "Score change when removed"}))
@@ -234,7 +253,7 @@ def view_classifier():
     if st.session_state.history:
         st.markdown("### Session history")
         frame = pd.DataFrame(st.session_state.history)
-        st.table(frame)
+        render_table(frame)
         c1, c2 = st.columns(2)
         c1.download_button("Download history CSV",
                            frame.to_csv(index=False).encode("utf-8"),
@@ -258,7 +277,7 @@ def view_dataset():
         cols[3].metric("Development pool after dedup",
                        f"{STATS['development_pool_records']:,}")
         st.markdown("### Split sizes (70 / 15 / 15, stratified, seed 42)")
-        st.table(pd.DataFrame(
+        render_table(pd.DataFrame(
             [{"Partition": k, "Records": v}
              for k, v in STATS["split_records"].items()]))
         st.write(f"Duplicates removed: **{STATS['duplicate_records_removed']}** · "
@@ -283,13 +302,13 @@ def view_dataset():
         st.markdown("### Most frequent content words by category (training set)")
         category = st.selectbox("Category", CLASS_NAMES)
         words = STATS["top_words_by_class"][category]
-        st.table(pd.DataFrame(words, columns=["Word", "Count"]))
+        render_table(pd.DataFrame(words, columns=["Word", "Count"]))
     if SAMPLES:
         st.markdown("### Sample articles")
         category = st.selectbox("Filter samples", ["All"] + CLASS_NAMES)
         rows = [s for s in SAMPLES if category == "All"
                 or s["category"] == category]
-        st.table(pd.DataFrame(rows))
+        render_table(pd.DataFrame(rows))
 
 
 # ---------------------------------------------------------------- pipeline
@@ -334,7 +353,7 @@ def view_pipeline():
              "status": ("known" if ids[i] > 1 else
                         "unknown [UNK]" if ids[i] == 1 else "padding")}
             for i in range(min(len(shown) + 5, SEQUENCE_LENGTH))]
-    st.table(pd.DataFrame(rows))
+    render_table(pd.DataFrame(rows))
     st.caption(f"Sequence shape: (1, {SEQUENCE_LENGTH}) · vocabulary size: "
                f"{len(vocab):,} · ID 0 = padding (masked), ID 1 = unknown word.")
     if len(tokens) > SEQUENCE_LENGTH:
@@ -348,7 +367,7 @@ def view_pipeline():
                              **{f"d{j}": round(float(embedding[ids[i], j]), 3)
                                 for j in range(16)}})
     if emb_rows:
-        st.table(pd.DataFrame(emb_rows))
+        render_table(pd.DataFrame(emb_rows))
     st.caption("Real values from the trained embedding layer "
                f"(shape {embedding.shape}). Words used in similar contexts "
                "learn similar vectors during training.")
@@ -368,7 +387,7 @@ def view_architecture():
     st.markdown(f'<div class="nl-card"><b>{MODEL_LABELS[kind]}</b><br>{flow}</div>',
                 unsafe_allow_html=True)
     if METRICS.get(kind, {}).get("architecture"):
-        st.table(pd.DataFrame(METRICS[kind]["architecture"]).rename(
+        render_table(pd.DataFrame(METRICS[kind]["architecture"]).rename(
             columns={"layer": "Layer", "type": "Type",
                      "output_shape": "Output shape",
                      "parameters": "Parameters"}))
@@ -417,7 +436,7 @@ def view_performance():
             "Best epoch": m["best_epoch"],
             "Latency (ms)": round(m["inference_latency_ms_median"], 1),
         })
-    st.table(pd.DataFrame(comparison))
+    render_table(pd.DataFrame(comparison))
     path = RESULTS_DIR / "figures" / "model_comparison.png"
     if path.exists():
         st.image(str(path), caption="Accuracy and macro F1 comparison")
@@ -436,7 +455,7 @@ def view_performance():
     cols[3].metric("Macro F1", f"{m['macro_f1']*100:.2f}%")
     cols[4].metric("Loss", f"{m['loss']:.4f}")
     st.markdown("#### Per-category performance")
-    st.table(pd.DataFrame([
+    render_table(pd.DataFrame([
         {"Category": name, "Precision %": round(v["precision"] * 100, 2),
          "Recall %": round(v["recall"] * 100, 2),
          "F1 %": round(v["f1"] * 100, 2), "Support": v["support"]}
@@ -444,7 +463,7 @@ def view_performance():
     st.markdown("#### Confusion matrix (rows = actual, columns = predicted)")
     cm = pd.DataFrame(m["confusion_matrix"], index=CLASS_NAMES,
                       columns=CLASS_NAMES)
-    st.table(cm)
+    render_table(cm)
     for image, caption in (
             (f"{kind}_accuracy.png", "Training vs validation accuracy"),
             (f"{kind}_loss.png", "Training vs validation loss"),
@@ -456,7 +475,7 @@ def view_performance():
         st.markdown("#### Most confident errors (internal test)")
         st.caption("Real misclassifications, shown for error analysis. "
                    "The test set was not used for tuning.")
-        st.table(pd.DataFrame(ERRORS[kind]))
+        render_table(pd.DataFrame(ERRORS[kind]))
 
 
 # ---------------------------------------------------------------- project
