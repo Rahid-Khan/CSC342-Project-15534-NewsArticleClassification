@@ -150,19 +150,17 @@ def view_classifier():
         kind = {"Best model": BEST, "Simple RNN": "simple_rnn",
                 "LSTM": "lstm"}[model_choice]
         b1, b2, b3 = st.columns(3)
-        classify = b1.button("Classify article", type="primary",
-                             use_container_width=True)
-        compare = b2.button("Compare models", use_container_width=True)
+        classify = b1.button("Classify article", type="primary")
+        compare = b2.button("Compare models")
         def _clear_input():
             st.session_state.headline = ""
             st.session_state.article = ""
             # Keep the current sample marked as loaded so the selector
             # does not immediately repopulate the cleared inputs.
             st.session_state.loaded_sample = choice
-        b3.button("Clear input", use_container_width=True,
+        b3.button("Clear input",
                   on_click=_clear_input)
-        explain = st.button("Explain prediction (word occlusion)",
-                            use_container_width=True)
+        explain = st.button("Explain prediction (word occlusion)")
 
     with right:
         st.markdown("### Prediction analysis")
@@ -199,18 +197,16 @@ def view_classifier():
                                        "class score is measured. This is not "
                                        "attention and not proof of reasoning.")
                             if explanation["supporting"]:
-                                st.dataframe(pd.DataFrame(
+                                st.table(pd.DataFrame(
                                     explanation["supporting"]).rename(columns={
                                         "word": "Word",
-                                        "impact": "Score drop when removed"}),
-                                    use_container_width=True, hide_index=True)
+                                        "impact": "Score drop when removed"}))
                             if explanation["opposing"]:
                                 st.markdown("#### Words reducing this score")
-                                st.dataframe(pd.DataFrame(
+                                st.table(pd.DataFrame(
                                     explanation["opposing"]).rename(columns={
                                         "word": "Word",
-                                        "impact": "Score change when removed"}),
-                                    use_container_width=True, hide_index=True)
+                                        "impact": "Score change when removed"}))
                         else:
                             result = predict(kind, headline, article)
                             show_result(result)
@@ -238,7 +234,7 @@ def view_classifier():
     if st.session_state.history:
         st.markdown("### Session history")
         frame = pd.DataFrame(st.session_state.history)
-        st.dataframe(frame, use_container_width=True, hide_index=True)
+        st.table(frame)
         c1, c2 = st.columns(2)
         c1.download_button("Download history CSV",
                            frame.to_csv(index=False).encode("utf-8"),
@@ -262,10 +258,9 @@ def view_dataset():
         cols[3].metric("Development pool after dedup",
                        f"{STATS['development_pool_records']:,}")
         st.markdown("### Split sizes (70 / 15 / 15, stratified, seed 42)")
-        st.dataframe(pd.DataFrame(
+        st.table(pd.DataFrame(
             [{"Partition": k, "Records": v}
-             for k, v in STATS["split_records"].items()]),
-            use_container_width=True, hide_index=True)
+             for k, v in STATS["split_records"].items()]))
         st.write(f"Duplicates removed: **{STATS['duplicate_records_removed']}** · "
                  f"conflicting-label keys removed: "
                  f"**{STATS['conflicting_label_keys_removed']}** · "
@@ -283,20 +278,18 @@ def view_dataset():
             ("article_length_distribution.png", "Article length distribution")):
         path = RESULTS_DIR / "figures" / image
         if path.exists():
-            st.image(str(path), caption=caption, use_container_width=True)
+            st.image(str(path), caption=caption)
     if STATS.get("top_words_by_class"):
         st.markdown("### Most frequent content words by category (training set)")
         category = st.selectbox("Category", CLASS_NAMES)
         words = STATS["top_words_by_class"][category]
-        st.dataframe(pd.DataFrame(words, columns=["Word", "Count"]),
-                     use_container_width=True, hide_index=True)
+        st.table(pd.DataFrame(words, columns=["Word", "Count"]))
     if SAMPLES:
         st.markdown("### Sample articles")
         category = st.selectbox("Filter samples", ["All"] + CLASS_NAMES)
         rows = [s for s in SAMPLES if category == "All"
                 or s["category"] == category]
-        st.dataframe(pd.DataFrame(rows), use_container_width=True,
-                     hide_index=True)
+        st.table(pd.DataFrame(rows))
 
 
 # ---------------------------------------------------------------- pipeline
@@ -341,7 +334,7 @@ def view_pipeline():
              "status": ("known" if ids[i] > 1 else
                         "unknown [UNK]" if ids[i] == 1 else "padding")}
             for i in range(min(len(shown) + 5, SEQUENCE_LENGTH))]
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+    st.table(pd.DataFrame(rows))
     st.caption(f"Sequence shape: (1, {SEQUENCE_LENGTH}) · vocabulary size: "
                f"{len(vocab):,} · ID 0 = padding (masked), ID 1 = unknown word.")
     if len(tokens) > SEQUENCE_LENGTH:
@@ -355,8 +348,7 @@ def view_pipeline():
                              **{f"d{j}": round(float(embedding[ids[i], j]), 3)
                                 for j in range(16)}})
     if emb_rows:
-        st.dataframe(pd.DataFrame(emb_rows), use_container_width=True,
-                     hide_index=True)
+        st.table(pd.DataFrame(emb_rows))
     st.caption("Real values from the trained embedding layer "
                f"(shape {embedding.shape}). Words used in similar contexts "
                "learn similar vectors during training.")
@@ -376,11 +368,10 @@ def view_architecture():
     st.markdown(f'<div class="nl-card"><b>{MODEL_LABELS[kind]}</b><br>{flow}</div>',
                 unsafe_allow_html=True)
     if METRICS.get(kind, {}).get("architecture"):
-        st.dataframe(pd.DataFrame(METRICS[kind]["architecture"]).rename(
+        st.table(pd.DataFrame(METRICS[kind]["architecture"]).rename(
             columns={"layer": "Layer", "type": "Type",
                      "output_shape": "Output shape",
-                     "parameters": "Parameters"}),
-            use_container_width=True, hide_index=True)
+                     "parameters": "Parameters"}))
         st.write(f"**Total parameters:** {METRICS[kind]['parameters']:,} · "
                  f"**Model file:** {METRICS[kind]['model_file_bytes']/1e6:.1f} MB")
     if kind == "simple_rnn":
@@ -426,12 +417,10 @@ def view_performance():
             "Best epoch": m["best_epoch"],
             "Latency (ms)": round(m["inference_latency_ms_median"], 1),
         })
-    st.dataframe(pd.DataFrame(comparison), use_container_width=True,
-                 hide_index=True)
+    st.table(pd.DataFrame(comparison))
     path = RESULTS_DIR / "figures" / "model_comparison.png"
     if path.exists():
-        st.image(str(path), caption="Accuracy and macro F1 comparison",
-                 use_container_width=True)
+        st.image(str(path), caption="Accuracy and macro F1 comparison")
 
     kind = st.radio("Inspect model", ["simple_rnn", "lstm"],
                     format_func=lambda k: MODEL_LABELS[k], horizontal=True)
@@ -447,30 +436,27 @@ def view_performance():
     cols[3].metric("Macro F1", f"{m['macro_f1']*100:.2f}%")
     cols[4].metric("Loss", f"{m['loss']:.4f}")
     st.markdown("#### Per-category performance")
-    st.dataframe(pd.DataFrame([
+    st.table(pd.DataFrame([
         {"Category": name, "Precision %": round(v["precision"] * 100, 2),
          "Recall %": round(v["recall"] * 100, 2),
          "F1 %": round(v["f1"] * 100, 2), "Support": v["support"]}
-        for name, v in m["per_class"].items()]),
-        use_container_width=True, hide_index=True)
+        for name, v in m["per_class"].items()]))
     st.markdown("#### Confusion matrix (rows = actual, columns = predicted)")
     cm = pd.DataFrame(m["confusion_matrix"], index=CLASS_NAMES,
                       columns=CLASS_NAMES)
-    st.dataframe(cm, use_container_width=True)
+    st.table(cm)
     for image, caption in (
             (f"{kind}_accuracy.png", "Training vs validation accuracy"),
             (f"{kind}_loss.png", "Training vs validation loss"),
             (f"{kind}_confusion_matrix.png", "Confusion matrix (internal test)")):
         path = RESULTS_DIR / "figures" / image
         if path.exists():
-            st.image(str(path), caption=f"{MODEL_LABELS[kind]} — {caption}",
-                     use_container_width=True)
+            st.image(str(path), caption=f"{MODEL_LABELS[kind]} — {caption}")
     if ERRORS.get(kind):
         st.markdown("#### Most confident errors (internal test)")
         st.caption("Real misclassifications, shown for error analysis. "
                    "The test set was not used for tuning.")
-        st.dataframe(pd.DataFrame(ERRORS[kind]), use_container_width=True,
-                     hide_index=True)
+        st.table(pd.DataFrame(ERRORS[kind]))
 
 
 # ---------------------------------------------------------------- project
