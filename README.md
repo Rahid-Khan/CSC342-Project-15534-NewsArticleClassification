@@ -6,7 +6,7 @@
 **Instructor:** Muhammad Salman · **Presentation:** Wednesday, 30 December 2026
 
 - **GitHub repository:** https://github.com/Rahid-Khan/CSC342-Project-15534-NewsArticleClassification
-- **Live Streamlit app:** to be added after Streamlit Community Cloud deployment and public verification — see `docs/deployment_guide.md`
+- **Live Streamlit app:** https://newslens-ai-txt02.streamlit.app/
 
 ## Description
 
