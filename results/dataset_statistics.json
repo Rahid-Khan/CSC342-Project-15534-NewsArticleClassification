@@ -1,0 +1,262 @@
+{
+  "source": "ag_news_csv (identical AG News release)",
+  "original_records": 127600,
+  "official_train_records": 120000,
+  "official_test_records": 7600,
+  "classes": [
+    "World",
+    "Sports",
+    "Business",
+    "Science & Technology"
+  ],
+  "empty_after_cleaning": 0,
+  "conflicting_label_keys_removed": 42,
+  "duplicate_records_removed": 207,
+  "official_test_overlap_removed": 19,
+  "development_pool_records": 119690,
+  "split_records": {
+    "train": 83783,
+    "validation": 17953,
+    "internal_test": 17954,
+    "official_test": 7600
+  },
+  "split_class_counts": {
+    "train": {
+      "World": 20975,
+      "Sports": 20971,
+      "Business": 20931,
+      "Science & Technology": 20906
+    },
+    "validation": {
+      "World": 4494,
+      "Sports": 4494,
+      "Business": 4485,
+      "Science & Technology": 4480
+    },
+    "internal_test": {
+      "World": 4495,
+      "Sports": 4494,
+      "Business": 4486,
+      "Science & Technology": 4479
+    },
+    "official_test": {
+      "World": 1900,
+      "Sports": 1900,
+      "Business": 1900,
+      "Science & Technology": 1900
+    }
+  },
+  "train_word_length": {
+    "mean": 37.91171239989019,
+    "median": 37.0,
+    "min": 7,
+    "max": 146,
+    "p90": 48.0,
+    "p95": 53.0,
+    "p99": 70.0,
+    "truncated_at_sequence_length_pct": 0.158743420502966
+  },
+  "train_unique_words_filtered": 58257,
+  "top_words_by_class": {
+    "World": [
+      [
+        "said",
+        5389
+      ],
+      [
+        "iraq",
+        3803
+      ],
+      [
+        "reuters",
+        3746
+      ],
+      [
+        "after",
+        3039
+      ],
+      [
+        "president",
+        2958
+      ],
+      [
+        "two",
+        2504
+      ],
+      [
+        "new",
+        2460
+      ],
+      [
+        "afp",
+        2387
+      ],
+      [
+        "minister",
+        2359
+      ],
+      [
+        "killed",
+        2216
+      ],
+      [
+        "over",
+        2009
+      ],
+      [
+        "people",
+        2003
+      ]
+    ],
+    "Sports": [
+      [
+        "after",
+        3231
+      ],
+      [
+        "first",
+        3035
+      ],
+      [
+        "game",
+        2990
+      ],
+      [
+        "over",
+        2950
+      ],
+      [
+        "new",
+        2923
+      ],
+      [
+        "season",
+        2467
+      ],
+      [
+        "win",
+        2382
+      ],
+      [
+        "two",
+        2377
+      ],
+      [
+        "team",
+        2336
+      ],
+      [
+        "one",
+        2291
+      ],
+      [
+        "world",
+        2143
+      ],
+      [
+        "night",
+        2092
+      ]
+    ],
+    "Business": [
+      [
+        "said",
+        5145
+      ],
+      [
+        "reuters",
+        4842
+      ],
+      [
+        "new",
+        4610
+      ],
+      [
+        "oil",
+        4463
+      ],
+      [
+        "inc",
+        3046
+      ],
+      [
+        "prices",
+        2973
+      ],
+      [
+        "company",
+        2880
+      ],
+      [
+        "after",
+        2795
+      ],
+      [
+        "york",
+        2374
+      ],
+      [
+        "percent",
+        2351
+      ],
+      [
+        "year",
+        2314
+      ],
+      [
+        "corp",
+        2187
+      ]
+    ],
+    "Science & Technology": [
+      [
+        "new",
+        4924
+      ],
+      [
+        "microsoft",
+        3423
+      ],
+      [
+        "software",
+        2565
+      ],
+      [
+        "said",
+        2538
+      ],
+      [
+        "internet",
+        2327
+      ],
+      [
+        "reuters",
+        2201
+      ],
+      [
+        "more",
+        1985
+      ],
+      [
+        "space",
+        1888
+      ],
+      [
+        "quot",
+        1861
+      ],
+      [
+        "company",
+        1856
+      ],
+      [
+        "search",
+        1630
+      ],
+      [
+        "inc",
+        1600
+      ]
+    ]
+  }
+}

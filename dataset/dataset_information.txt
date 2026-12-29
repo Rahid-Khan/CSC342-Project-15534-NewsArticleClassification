@@ -1,0 +1,18 @@
+Dataset: AG News (TensorFlow Datasets: ag_news_subset)
+Source: https://www.tensorflow.org/datasets/catalog/ag_news_subset
+Original corpus: http://www.di.unipi.it/~gulli/AG_corpus_of_news_articles.html
+Research: Zhang, Zhao & LeCun (2015), https://arxiv.org/abs/1509.01626
+
+Total records: 127,600 (official train 120,000; official test 7,600)
+Classes (balanced, 31,900 each overall):
+  0 = World
+  1 = Sports
+  2 = Business
+  3 = Science & Technology (Sci/Tech)
+Features: title (headline), description (article text), label (0-3)
+Language: English. Task: 4-class topic classification.
+
+Download: scripts/train.py loads the dataset through TensorFlow Datasets
+when tensorflow-datasets is installed; otherwise it downloads the
+identical AG News CSV release (class index 1-4, title, description)
+into dataset/raw/ (git-ignored). Raw data is not committed to GitHub.

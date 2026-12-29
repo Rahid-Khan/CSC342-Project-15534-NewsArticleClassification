@@ -1,0 +1,150 @@
+{
+  "simple_rnn": [
+    {
+      "text": "Yankees Clinch 10th Straight Playoff Spot NEW YORK - Derek Jeter hit a leadoff home run, Jon Lieber pitched into the eighth inning and the New York Yankees clinched their 10th consecutive trip to the postseason with a 7-3 victory over the Tampa Bay Devil Rays on Thursday. John Flaherty also homered for the Yankees (96-57), who are assured of no worse than a wild-card berth...",
+      "actual": "World",
+      "predicted": "Sports",
+      "confidence": 1.0
+    },
+    {
+      "text": "Suicide Bombings Kill 10 in Green Zone Insurgents hand-carried explosives into the most fortified section of Baghdad Thursday and detonated them within seconds of each other, killing 10 people and wounding 20.",
+      "actual": "Business",
+      "predicted": "World",
+      "confidence": 0.9999996423721313
+    },
+    {
+      "text": "Fact and Comment (Forbes.com) Forbes.com - The news from Iran is grim. This islamic dictatorship--the biggest source of terrorist training and financing in the world and the nation that's doing all it can to stir up trouble in already combustible Iraq--is clearly on the cusp of becoming a nuclear power. The clerical fascists running the country have dropped just about all pretense of their atomic ",
+      "actual": "Business",
+      "predicted": "World",
+      "confidence": 0.9999994039535522
+    },
+    {
+      "text": "Manning Leads Colts Past Jaguars, 24-17 JACKSONVILLE, Fla. - Peyton Manning was 13-for-13 for 162 yards on three touchdown drives to lead the Indianapolis Colts to a 24-17 victory Sunday against the previously unbeaten Jacksonville Jaguars...",
+      "actual": "World",
+      "predicted": "Sports",
+      "confidence": 0.9999991655349731
+    },
+    {
+      "text": "Iraq urges donors to release cash Iraq's deputy PM asks nations meeting in Tokyo to fulfil pledges of aid, saying it is key to \"beating terrorism\".",
+      "actual": "Business",
+      "predicted": "World",
+      "confidence": 0.999998927116394
+    },
+    {
+      "text": "Medal mania: Canada picks up gold, silver and bronze on the water at the Games (Canadian Press) Canadian Press - ATHENS (CP) - Canada had its biggest one-day medal haul at the Athens Olympics on Saturday, picking up a medal of every colour on the eve of the Games finale.",
+      "actual": "World",
+      "predicted": "Sports",
+      "confidence": 0.999998927116394
+    },
+    {
+      "text": "New Crew Sets Off for Space Station BAIKONUR, Kazakhstan - A Russian rocket carrying two cosmonauts and an American astronaut to the international space station lifted off from the Baikonur cosmodrome on Thursday. For Russians Salizhan Sharipov and Yuri Shargin and American Leroy Chiao, it was the first mission in a Soyuz spacecraft - breaking the nearly 30-year tradition of having at least one cr",
+      "actual": "World",
+      "predicted": "Science & Technology",
+      "confidence": 0.9999988079071045
+    },
+    {
+      "text": "Yushchenko Poisoned With Pure TCDD (AP) AP - Ukrainian presidential candidate Viktor Yushchenko was poisoned with TCDD, the most harmful known dioxin and one contained in Agent Orange, a scientist who analyzed his blood said Friday.",
+      "actual": "Science & Technology",
+      "predicted": "World",
+      "confidence": 0.9999985694885254
+    },
+    {
+      "text": "Olmert: Erez industrial zone to close before March Deputy Prime Minister and Industry and Trade Minister Ehud Olmert visited the Erez industrial zone in the northern Gaza Strip Tuesday, declaring that",
+      "actual": "Business",
+      "predicted": "World",
+      "confidence": 0.9999984502792358
+    },
+    {
+      "text": "60 Minutes Report on Bush's Guard Service Referenced Falsified Memos? A tempest is crawling across the blogosphere, and it isn't named Ivan. At the eye of the storm is CBS, and a 60 minutes report allegedly raising \"New Questions On Bush Guard Duty\". But were the memos at the heart of this story authentic?",
+      "actual": "Science & Technology",
+      "predicted": "World",
+      "confidence": 0.9999983310699463
+    },
+    {
+      "text": "Quite a spread JAY, Vt. -- From the top of the gondola building, 4,000 feet up on the summit of Jay Peak, the rolling hills of the Northeast Kingdom fade into the distance of hazy summer air. The forestland of this mountain gives way to a patchwork of fields, barns, and silos, with white steeples marking a village green. At the base, brown ...",
+      "actual": "Sports",
+      "predicted": "World",
+      "confidence": 0.9999978542327881
+    },
+    {
+      "text": "FTC Considers Bounties For Catching Spammers The federal government is proposing money as an incentive to turn in those who send millions of unwanted e-mails. Would you turn in a friend or co-worker who was sending spam?",
+      "actual": "Business",
+      "predicted": "Science & Technology",
+      "confidence": 0.9999978542327881
+    }
+  ],
+  "lstm": [
+    {
+      "text": "Virgin Unveils Super-Small MP3 Player; Goes After iPod mini Virgin Electronics announced Tuesday its own portable digital music player weighing less than the Apple iPod mini with an additional 1 gigabyte of storage space.",
+      "actual": "Business",
+      "predicted": "Science & Technology",
+      "confidence": 0.9974157810211182
+    },
+    {
+      "text": "Linux wins heart of global SAP user Switzerland's EndressHauser (International) Holding AG, a global supplier of process control systems, has migrated all its business applications from SAP AG to a mainframe running the open-source Linux operating system.",
+      "actual": "Business",
+      "predicted": "Science & Technology",
+      "confidence": 0.9973000884056091
+    },
+    {
+      "text": "Dozens killed in Baghdad car bomb More than twenty five people have died after a car bomb exploded in a busy commercial area outside a restaurant in west Baghdad. Husayn al-Shammari, an Iraqi journalist, told Aljazeera: quot;A car bomb detonated",
+      "actual": "Science & Technology",
+      "predicted": "World",
+      "confidence": 0.9969095587730408
+    },
+    {
+      "text": "Fact and Comment (Forbes.com) Forbes.com - The news from Iran is grim. This islamic dictatorship--the biggest source of terrorist training and financing in the world and the nation that's doing all it can to stir up trouble in already combustible Iraq--is clearly on the cusp of becoming a nuclear power. The clerical fascists running the country have dropped just about all pretense of their atomic ",
+      "actual": "Business",
+      "predicted": "World",
+      "confidence": 0.9952227473258972
+    },
+    {
+      "text": "Yushchenko Poisoned With Pure TCDD (AP) AP - Ukrainian presidential candidate Viktor Yushchenko was poisoned with TCDD, the most harmful known dioxin and one contained in Agent Orange, a scientist who analyzed his blood said Friday.",
+      "actual": "Science & Technology",
+      "predicted": "World",
+      "confidence": 0.9949225783348083
+    },
+    {
+      "text": "Mets Top Red Sox in Offer to Martnez The Mets submitted a three-year guaranteed contract to Boston pitcher Pedro Martnez worth approximately $38 million.",
+      "actual": "World",
+      "predicted": "Sports",
+      "confidence": 0.9948474168777466
+    },
+    {
+      "text": "IBM Puts Spotlight On Entry-Level Linux Servers A virtualization option will be available for the systems, which are based on 1.5- or 1.6-GHz Power5 processors. By Darrell Dunn. IBM on Monday introduced a new line of Linux servers intended to compete with",
+      "actual": "Business",
+      "predicted": "Science & Technology",
+      "confidence": 0.9946550130844116
+    },
+    {
+      "text": "Power5 Revs IBM #39;s Linux-Only Server Line IBM will continue pushing its Linux on Power strategy Monday when it unveils a new line of Linux-only servers running on its 64-bit Power5 processor.",
+      "actual": "Business",
+      "predicted": "Science & Technology",
+      "confidence": 0.9945148229598999
+    },
+    {
+      "text": "Henman Falls to Novak in Basel By Mark Ledsom BASEL, Switzerland (Reuters) - British world number fourTim Henman was knocked out of the quarterfinals of the $1.26million Swiss Indoors tournament Friday, falling 7-6, 7-5 tounseeded Czech Jiri Novak.",
+      "actual": "World",
+      "predicted": "Sports",
+      "confidence": 0.9935890436172485
+    },
+    {
+      "text": "Not at His Best, Clemens Wins a Game 1 The Houston Astros battered the Atlanta Braves, 9-3, in Game 1 of their N.L. division series even without the best from their starting pitcher, Roger Clemens.",
+      "actual": "World",
+      "predicted": "Sports",
+      "confidence": 0.9935774207115173
+    },
+    {
+      "text": "Manning Leads Colts Past Jaguars, 24-17 JACKSONVILLE, Fla. - Peyton Manning was 13-for-13 for 162 yards on three touchdown drives to lead the Indianapolis Colts to a 24-17 victory Sunday against the previously unbeaten Jacksonville Jaguars...",
+      "actual": "World",
+      "predicted": "Sports",
+      "confidence": 0.9933754801750183
+    },
+    {
+      "text": "Florida Downs Kentucky As Jeanne Nears GAINESVILLE, Fla. - With Hurricane Jeanne approaching, Florida squeezed in its game against Kentucky and beat the Wildcats 20-3 Saturday behind Ciatrick Fason's career-high 210 yards rushing and two touchdowns...",
+      "actual": "World",
+      "predicted": "Sports",
+      "confidence": 0.9933549165725708
+    }
+  ]
+}

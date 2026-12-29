@@ -1,0 +1,498 @@
+{
+  "simple_rnn": {
+    "validation": {
+      "accuracy": 0.8936667966356597,
+      "loss": 0.6653463840484619,
+      "macro_precision": 0.8938353951132397,
+      "macro_recall": 0.8936252523105873,
+      "macro_f1": 0.8934570041264974,
+      "weighted_precision": 0.893870710272741,
+      "weighted_recall": 0.8936667966356597,
+      "weighted_f1": 0.8934953903158642,
+      "per_class": {
+        "World": {
+          "precision": 0.9143914854234151,
+          "recall": 0.8793947485536271,
+          "f1": 0.896551724137931,
+          "support": 4494
+        },
+        "Sports": {
+          "precision": 0.9371502367628067,
+          "recall": 0.9688473520249221,
+          "f1": 0.9527352297592998,
+          "support": 4494
+        },
+        "Business": {
+          "precision": 0.8417993973310375,
+          "recall": 0.8720178372352285,
+          "f1": 0.8566422078633228,
+          "support": 4485
+        },
+        "Science & Technology": {
+          "precision": 0.8820004609356995,
+          "recall": 0.8542410714285714,
+          "f1": 0.867898854745436,
+          "support": 4480
+        }
+      },
+      "confusion_matrix": [
+        [
+          3952,
+          163,
+          293,
+          86
+        ],
+        [
+          97,
+          4354,
+          10,
+          33
+        ],
+        [
+          143,
+          38,
+          3911,
+          393
+        ],
+        [
+          130,
+          91,
+          432,
+          3827
+        ]
+      ],
+      "classification_report": "                      precision    recall  f1-score   support\n\n               World       0.91      0.88      0.90      4494\n              Sports       0.94      0.97      0.95      4494\n            Business       0.84      0.87      0.86      4485\nScience & Technology       0.88      0.85      0.87      4480\n\n            accuracy                           0.89     17953\n           macro avg       0.89      0.89      0.89     17953\n        weighted avg       0.89      0.89      0.89     17953\n"
+    },
+    "internal_test": {
+      "accuracy": 0.8908878244402362,
+      "loss": 0.6685017347335815,
+      "macro_precision": 0.890701460613643,
+      "macro_recall": 0.8908458253853869,
+      "macro_f1": 0.8904749068765428,
+      "weighted_precision": 0.8907316121239971,
+      "weighted_recall": 0.8908878244402362,
+      "weighted_f1": 0.8905107705413818,
+      "per_class": {
+        "World": {
+          "precision": 0.9091119870159982,
+          "recall": 0.8723025583982202,
+          "f1": 0.8903269754768393,
+          "support": 4495
+        },
+        "Sports": {
+          "precision": 0.9283898305084746,
+          "recall": 0.9750778816199377,
+          "f1": 0.9511612763186456,
+          "support": 4494
+        },
+        "Business": {
+          "precision": 0.8451937814758047,
+          "recall": 0.8604547481052163,
+          "f1": 0.8527559924886778,
+          "support": 4486
+        },
+        "Science & Technology": {
+          "precision": 0.8801102434542949,
+          "recall": 0.8555481134181737,
+          "f1": 0.8676553832220084,
+          "support": 4479
+        }
+      },
+      "confusion_matrix": [
+        [
+          3921,
+          199,
+          282,
+          93
+        ],
+        [
+          85,
+          4382,
+          7,
+          20
+        ],
+        [
+          180,
+          37,
+          3860,
+          409
+        ],
+        [
+          127,
+          102,
+          418,
+          3832
+        ]
+      ],
+      "classification_report": "                      precision    recall  f1-score   support\n\n               World       0.91      0.87      0.89      4495\n              Sports       0.93      0.98      0.95      4494\n            Business       0.85      0.86      0.85      4486\nScience & Technology       0.88      0.86      0.87      4479\n\n            accuracy                           0.89     17954\n           macro avg       0.89      0.89      0.89     17954\n        weighted avg       0.89      0.89      0.89     17954\n"
+    },
+    "official_test": {
+      "accuracy": 0.890921052631579,
+      "loss": 0.6911475658416748,
+      "macro_precision": 0.8911840778640787,
+      "macro_recall": 0.890921052631579,
+      "macro_f1": 0.890732870459743,
+      "weighted_precision": 0.8911840778640786,
+      "weighted_recall": 0.890921052631579,
+      "weighted_f1": 0.8907328704597429,
+      "per_class": {
+        "World": {
+          "precision": 0.9181318681318681,
+          "recall": 0.8794736842105263,
+          "f1": 0.8983870967741936,
+          "support": 1900
+        },
+        "Sports": {
+          "precision": 0.9336372847011145,
+          "recall": 0.97,
+          "f1": 0.9514713474445018,
+          "support": 1900
+        },
+        "Business": {
+          "precision": 0.8354494667343829,
+          "recall": 0.8657894736842106,
+          "f1": 0.8503489273714138,
+          "support": 1900
+        },
+        "Science & Technology": {
+          "precision": 0.8775176918889493,
+          "recall": 0.848421052631579,
+          "f1": 0.8627241102488628,
+          "support": 1900
+        }
+      },
+      "confusion_matrix": [
+        [
+          1671,
+          73,
+          125,
+          31
+        ],
+        [
+          40,
+          1843,
+          8,
+          9
+        ],
+        [
+          56,
+          14,
+          1645,
+          185
+        ],
+        [
+          53,
+          44,
+          191,
+          1612
+        ]
+      ],
+      "classification_report": "                      precision    recall  f1-score   support\n\n               World       0.92      0.88      0.90      1900\n              Sports       0.93      0.97      0.95      1900\n            Business       0.84      0.87      0.85      1900\nScience & Technology       0.88      0.85      0.86      1900\n\n            accuracy                           0.89      7600\n           macro avg       0.89      0.89      0.89      7600\n        weighted avg       0.89      0.89      0.89      7600\n"
+    },
+    "parameters": 3881412,
+    "model_file_bytes": 14611342,
+    "training_duration_seconds": 655.7281036709999,
+    "epochs_run": 12,
+    "best_epoch": 8,
+    "inference_latency_ms_median": 77.1942554999896,
+    "architecture": [
+      {
+        "layer": "article_text",
+        "type": "InputLayer",
+        "output_shape": "-",
+        "parameters": 0
+      },
+      {
+        "layer": "text_vectorization",
+        "type": "TextVectorization",
+        "output_shape": "-",
+        "parameters": 0
+      },
+      {
+        "layer": "embedding",
+        "type": "Embedding",
+        "output_shape": "-",
+        "parameters": 3840000
+      },
+      {
+        "layer": "embedding_dropout",
+        "type": "SpatialDropout1D",
+        "output_shape": "-",
+        "parameters": 0
+      },
+      {
+        "layer": "simple_rnn",
+        "type": "SimpleRNN",
+        "output_shape": "-",
+        "parameters": 32896
+      },
+      {
+        "layer": "dropout",
+        "type": "Dropout",
+        "output_shape": "-",
+        "parameters": 0
+      },
+      {
+        "layer": "dense_hidden",
+        "type": "Dense",
+        "output_shape": "-",
+        "parameters": 8256
+      },
+      {
+        "layer": "category_softmax",
+        "type": "Dense",
+        "output_shape": "-",
+        "parameters": 260
+      }
+    ]
+  },
+  "lstm": {
+    "validation": {
+      "accuracy": 0.9076477468946694,
+      "loss": 0.28202611207962036,
+      "macro_precision": 0.9080042662634706,
+      "macro_recall": 0.9076249054852773,
+      "macro_f1": 0.907732258327067,
+      "weighted_precision": 0.9080477200381339,
+      "weighted_recall": 0.9076477468946694,
+      "weighted_f1": 0.9077654231491831,
+      "per_class": {
+        "World": {
+          "precision": 0.9202103337905807,
+          "recall": 0.8956386292834891,
+          "f1": 0.9077582318448354,
+          "support": 4494
+        },
+        "Sports": {
+          "precision": 0.9640223463687151,
+          "recall": 0.9599465954606141,
+          "f1": 0.9619801538633069,
+          "support": 4494
+        },
+        "Business": {
+          "precision": 0.8730017761989343,
+          "recall": 0.8767001114827202,
+          "f1": 0.8748470352653243,
+          "support": 4485
+        },
+        "Science & Technology": {
+          "precision": 0.8747826086956522,
+          "recall": 0.8982142857142857,
+          "f1": 0.8863436123348017,
+          "support": 4480
+        }
+      },
+      "confusion_matrix": [
+        [
+          4025,
+          107,
+          225,
+          137
+        ],
+        [
+          107,
+          4314,
+          44,
+          29
+        ],
+        [
+          118,
+          25,
+          3932,
+          410
+        ],
+        [
+          124,
+          29,
+          303,
+          4024
+        ]
+      ],
+      "classification_report": "                      precision    recall  f1-score   support\n\n               World       0.92      0.90      0.91      4494\n              Sports       0.96      0.96      0.96      4494\n            Business       0.87      0.88      0.87      4485\nScience & Technology       0.87      0.90      0.89      4480\n\n            accuracy                           0.91     17953\n           macro avg       0.91      0.91      0.91     17953\n        weighted avg       0.91      0.91      0.91     17953\n"
+    },
+    "internal_test": {
+      "accuracy": 0.9100479001893729,
+      "loss": 0.2676938772201538,
+      "macro_precision": 0.9102744524223777,
+      "macro_recall": 0.910031769019176,
+      "macro_f1": 0.9099902040995478,
+      "weighted_precision": 0.9103164335444471,
+      "weighted_recall": 0.9100479001893729,
+      "weighted_f1": 0.9100193644375163,
+      "per_class": {
+        "World": {
+          "precision": 0.9211675476901862,
+          "recall": 0.8916573971078977,
+          "f1": 0.9061722812570654,
+          "support": 4495
+        },
+        "Sports": {
+          "precision": 0.9613003095975232,
+          "recall": 0.9672897196261683,
+          "f1": 0.9642857142857143,
+          "support": 4494
+        },
+        "Business": {
+          "precision": 0.883710407239819,
+          "recall": 0.8707088720463665,
+          "f1": 0.8771614641814507,
+          "support": 4486
+        },
+        "Science & Technology": {
+          "precision": 0.8749195451619824,
+          "recall": 0.9104710872962715,
+          "f1": 0.8923413566739606,
+          "support": 4479
+        }
+      },
+      "confusion_matrix": [
+        [
+          4008,
+          123,
+          218,
+          146
+        ],
+        [
+          81,
+          4347,
+          39,
+          27
+        ],
+        [
+          143,
+          27,
+          3906,
+          410
+        ],
+        [
+          119,
+          25,
+          257,
+          4078
+        ]
+      ],
+      "classification_report": "                      precision    recall  f1-score   support\n\n               World       0.92      0.89      0.91      4495\n              Sports       0.96      0.97      0.96      4494\n            Business       0.88      0.87      0.88      4486\nScience & Technology       0.87      0.91      0.89      4479\n\n            accuracy                           0.91     17954\n           macro avg       0.91      0.91      0.91     17954\n        weighted avg       0.91      0.91      0.91     17954\n"
+    },
+    "official_test": {
+      "accuracy": 0.9057894736842105,
+      "loss": 0.2861158549785614,
+      "macro_precision": 0.9060277836148128,
+      "macro_recall": 0.9057894736842105,
+      "macro_f1": 0.9058648249951571,
+      "weighted_precision": 0.906027783614813,
+      "weighted_recall": 0.9057894736842105,
+      "weighted_f1": 0.9058648249951571,
+      "per_class": {
+        "World": {
+          "precision": 0.9215896885069818,
+          "recall": 0.9031578947368422,
+          "f1": 0.9122807017543859,
+          "support": 1900
+        },
+        "Sports": {
+          "precision": 0.958421052631579,
+          "recall": 0.958421052631579,
+          "f1": 0.958421052631579,
+          "support": 1900
+        },
+        "Business": {
+          "precision": 0.8700683850604944,
+          "recall": 0.8705263157894737,
+          "f1": 0.8702972901867929,
+          "support": 1900
+        },
+        "Science & Technology": {
+          "precision": 0.8740320082601962,
+          "recall": 0.8910526315789473,
+          "f1": 0.8824602554078708,
+          "support": 1900
+        }
+      },
+      "confusion_matrix": [
+        [
+          1716,
+          49,
+          83,
+          52
+        ],
+        [
+          41,
+          1821,
+          22,
+          16
+        ],
+        [
+          56,
+          14,
+          1654,
+          176
+        ],
+        [
+          49,
+          16,
+          142,
+          1693
+        ]
+      ],
+      "classification_report": "                      precision    recall  f1-score   support\n\n               World       0.92      0.90      0.91      1900\n              Sports       0.96      0.96      0.96      1900\n            Business       0.87      0.87      0.87      1900\nScience & Technology       0.87      0.89      0.88      1900\n\n            accuracy                           0.91      7600\n           macro avg       0.91      0.91      0.91      7600\n        weighted avg       0.91      0.91      0.91      7600\n"
+    },
+    "parameters": 3980100,
+    "model_file_bytes": 14980229,
+    "training_duration_seconds": 762.7104432169999,
+    "epochs_run": 6,
+    "best_epoch": 2,
+    "inference_latency_ms_median": 77.84948850007822,
+    "architecture": [
+      {
+        "layer": "article_text",
+        "type": "InputLayer",
+        "output_shape": "-",
+        "parameters": 0
+      },
+      {
+        "layer": "text_vectorization",
+        "type": "TextVectorization",
+        "output_shape": "-",
+        "parameters": 0
+      },
+      {
+        "layer": "embedding",
+        "type": "Embedding",
+        "output_shape": "-",
+        "parameters": 3840000
+      },
+      {
+        "layer": "embedding_dropout",
+        "type": "SpatialDropout1D",
+        "output_shape": "-",
+        "parameters": 0
+      },
+      {
+        "layer": "lstm",
+        "type": "LSTM",
+        "output_shape": "-",
+        "parameters": 131584
+      },
+      {
+        "layer": "dropout",
+        "type": "Dropout",
+        "output_shape": "-",
+        "parameters": 0
+      },
+      {
+        "layer": "dense_hidden",
+        "type": "Dense",
+        "output_shape": "-",
+        "parameters": 8256
+      },
+      {
+        "layer": "category_softmax",
+        "type": "Dense",
+        "output_shape": "-",
+        "parameters": 260
+      }
+    ]
+  },
+  "best_model": "lstm",
+  "selection_rule": "Highest validation macro F1; validation loss as tie-breaker. Test sets not used for selection."
+}

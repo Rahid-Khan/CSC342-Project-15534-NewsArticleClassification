@@ -1,0 +1,35 @@
+{
+  "app": "NewsLens AI",
+  "project_id": "TXT-02",
+  "student": "Abdul Sami",
+  "registration": "15534",
+  "best_model": "lstm",
+  "class_names": [
+    "World",
+    "Sports",
+    "Business",
+    "Science & Technology"
+  ],
+  "config": {
+    "max_tokens": 30000,
+    "sequence_length": 100,
+    "embedding_dim": 128,
+    "recurrent_units": 128,
+    "dense_units": 64,
+    "dropout": 0.4,
+    "batch_size": 128,
+    "max_epochs": 15,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "sparse_categorical_crossentropy",
+    "seed": 42,
+    "vocabulary_size_actual": 30000
+  },
+  "split_records": {
+    "train": 83783,
+    "validation": 17953,
+    "internal_test": 17954,
+    "official_test": 7600
+  },
+  "mode": "full"
+}

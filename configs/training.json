@@ -1,0 +1,19 @@
+{
+  "seed": 42,
+  "max_tokens": 30000,
+  "sequence_length": 100,
+  "embedding_dim": 128,
+  "recurrent_units": 128,
+  "dense_units": 64,
+  "dropout": 0.4,
+  "embedding_spatial_dropout": 0.2,
+  "batch_size": 128,
+  "max_epochs": 15,
+  "learning_rate": 0.001,
+  "optimizer": "Adam",
+  "loss": "sparse_categorical_crossentropy",
+  "split": "stratified 70/15/15 from official train; official test as external benchmark",
+  "early_stopping": "val_accuracy, patience 4, restore best weights",
+  "reduce_lr_on_plateau": "val_loss, factor 0.5, patience 2, min_lr 1e-5",
+  "model_selection": "highest validation macro F1, validation loss tie-breaker"
+}
