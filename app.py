@@ -59,27 +59,41 @@ st.markdown("""
   .bar-fill {height:14px; border-radius:999px;}
   .bar-val {width:64px; text-align:right; font-variant-numeric:tabular-nums;}
   @media (max-width: 640px){ .bar-label{width:110px;} .nl-title{font-size:1.6rem;} }
+  div[data-testid="stMetric"]{background:#F8FAFC;border:1px solid #E2E8F0;
+    border-radius:12px;padding:12px 14px;}
+  .stButton>button{border-radius:10px;font-weight:600;width:100%;}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;}
+  th{background:#F1F5F9;text-align:left;padding:8px 10px;
+     border-bottom:2px solid #CBD5E1;}
+  td{padding:7px 10px;border-bottom:1px solid #E2E8F0;}
+  tr:hover td{background:#F8FAFC;}
+  .nl-chip{display:inline-block;padding:2px 10px;border-radius:999px;
+    font-size:.82rem;font-weight:700;}
 </style>
 """, unsafe_allow_html=True)
 
 
-def load_json(path, default=None):
+@st.cache_data(show_spinner=False)
+def load_json(path):
     path = Path(path)
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
-    return default
+    return None
 
 
-METRICS = load_json(RESULTS_DIR / "metrics.json", {})
-STATS = load_json(RESULTS_DIR / "dataset_statistics.json", {})
-SAMPLES = load_json(ROOT / "dataset" / "sample_articles.json", [])
-ERRORS = load_json(RESULTS_DIR / "error_examples.json", {})
+METRICS = load_json(str(RESULTS_DIR / "metrics.json")) or {}
+STATS = load_json(str(RESULTS_DIR / "dataset_statistics.json")) or {}
+SAMPLES = load_json(str(ROOT / "dataset" / "sample_articles.json")) or []
+ERRORS = load_json(str(RESULTS_DIR / "error_examples.json")) or {}
 BEST = METRICS.get("best_model") or best_model_kind()
 
 
 def probability_bars(probabilities):
     rows = []
-    for i, name in enumerate(CLASS_NAMES):
+    order = sorted(range(len(CLASS_NAMES)),
+                   key=lambda i: probabilities[CLASS_NAMES[i]], reverse=True)
+    for i in order:
+        name = CLASS_NAMES[i]
         pct = probabilities[name] * 100
         rows.append(
             f'<div class="bar-row"><div class="bar-label">{html.escape(name)}</div>'
@@ -99,6 +113,19 @@ def show_result(result, heading="Prediction"):
              f"**Model:** {MODEL_LABELS[result['selected_model']]}  |  "
              f"**Inference time:** {result['inference_time_ms']:.1f} ms  |  "
              f"**Words:** {result['word_count']}")
+    ranked = sorted(result["class_probabilities"].items(),
+                    key=lambda kv: kv[1], reverse=True)
+    conf = result["confidence"]
+    level, bg, fg = (("High confidence", "#DCFCE7", "#166534") if conf >= 0.80
+                     else ("Moderate confidence", "#FEF9C3", "#854D0E")
+                     if conf >= 0.50 else
+                     ("Low confidence", "#FEE2E2", "#991B1B"))
+    st.markdown(
+        f'<span class="nl-chip" style="background:{bg};color:{fg}">{level}</span>'
+        f'&nbsp; Runner-up: <b>{html.escape(ranked[1][0])}</b> '
+        f'({ranked[1][1]*100:.2f}%) · margin '
+        f'{(ranked[0][1]-ranked[1][1])*100:.2f} points',
+        unsafe_allow_html=True)
     probability_bars(result["class_probabilities"])
     for warning in result["warnings"]:
         st.warning(warning)
@@ -125,9 +152,21 @@ def header():
                    f"{best_acc:.2f}%" if best_acc else "Unavailable")
 
 
+
+@st.cache_resource(show_spinner="Loading the trained LSTM model…")
+def warm_up_best_model():
+    """Load + run the selected model once so the first user prediction
+    is fast (Streamlit best practice: cache_resource for ML models)."""
+    try:
+        predict(BEST, "Warm up", "The market rose today after strong earnings reports.")
+        return True
+    except Exception:
+        return False
+
 # ---------------------------------------------------------------- classifier
 def view_classifier():
     header()
+    warm_up_best_model()
     if "history" not in st.session_state:
         st.session_state.history = []
     left, right = st.columns([1.15, 1])
@@ -143,6 +182,32 @@ def view_classifier():
                 st.session_state.headline = sample["title"]
                 st.session_state.article = sample["description"]
                 st.session_state.loaded_sample = choice
+        st.caption("Quick examples:")
+        examples = {
+            "World": ("Leaders sign peace agreement",
+                      "Presidents and prime ministers from twelve countries "
+                      "met at the summit and signed a peace agreement to end "
+                      "the border conflict, officials said."),
+            "Sports": ("Team wins championship final",
+                       "The striker scored two goals in the second half as "
+                       "the team won the football championship final in "
+                       "front of a packed stadium crowd."),
+            "Business": ("Stocks rise on strong earnings",
+                         "Shares rose sharply after the company reported "
+                         "quarterly profits above analyst expectations, "
+                         "lifting the stock market to a record high."),
+            "Science & Tech": ("New AI processor unveiled",
+                               "Researchers unveiled a processor designed to "
+                               "improve artificial intelligence efficiency "
+                               "while reducing energy consumption in data "
+                               "centres."),
+        }
+        ex_cols = st.columns(4)
+        for col, (label, (h, a)) in zip(ex_cols, examples.items()):
+            def _load(h=h, a=a):
+                st.session_state.headline = h
+                st.session_state.article = a
+            col.button(label, on_click=_load)
         headline = st.text_input("Headline (optional)", key="headline")
         article = st.text_area("Article content", key="article", height=180,
                                placeholder="Paste an English news article or description…")
@@ -162,10 +227,11 @@ def view_classifier():
         words = len(re.findall(r"\S+", f"{headline} {article}"))
         st.caption(f"{words} words · sequences are padded/truncated to "
                    f"{SEQUENCE_LENGTH} tokens inside the model.")
-        model_choice = st.radio(
-            "Model", ["Best model", "Simple RNN", "LSTM"], horizontal=True,
+        model_choice = st.segmented_control(
+            "Model", ["Best model", "Simple RNN", "LSTM"],
+            default="Best model",
             help=f"Best model was selected on validation macro F1: "
-                 f"{MODEL_LABELS.get(BEST, '-')}.")
+                 f"{MODEL_LABELS.get(BEST, '-')}.") or "Best model"
         kind = {"Best model": BEST, "Simple RNN": "simple_rnn",
                 "LSTM": "lstm"}[model_choice]
         b1, b2, b3 = st.columns(3)
@@ -541,6 +607,10 @@ with st.sidebar:
     st.divider()
     st.caption(f"Best model: **{MODEL_LABELS.get(BEST, '-')}**\n\n"
                "Selected by validation macro F1.")
+    st.divider()
+    st.markdown("[GitHub repository](https://github.com/Rahid-Khan/"
+                "CSC342-Project-15534-NewsArticleClassification)")
+    st.markdown("[Live app](https://newslens-ai-txt02.streamlit.app/)")
 
 VIEWS[selected]()
 st.divider()
